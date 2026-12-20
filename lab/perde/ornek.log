@@ -1,0 +1,4 @@
+10:03:14 POST /orders user=ada@example.org ip=192.0.2.7
+Authorization: Bearer demo-only
+10:03:15 GET /orders/42?token=sample-only&view=short status=503
+10:03:17 retry user=ada@example.org ip=192.0.2.7 status=200
