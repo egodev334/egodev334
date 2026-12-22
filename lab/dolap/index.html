@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dolap · Gıda takibi</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="stock.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="35" height="40" viewBox="0 0 35 40" aria-hidden="true">
+    <rect x="3" y="1" width="29" height="36" rx="7" fill="currentColor"/>
+    <path d="M3 15h29M10 8v3m0 9v6" stroke="#faf9f3" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M10 36v4m15-4v4" stroke="currentColor" stroke-width="4"/>
+  </svg>Dolap</div>
+  <time id="today"></time>
+  <button class="primary" id="add"><span aria-hidden="true">＋</span> Ürün ekle</button>
+</header>
+<main>
+  <div id="warning" role="alert" hidden></div>
+  <div id="demoBar" hidden>Örnek dolap · Değişiklikler geçici<button id="exitDemo">Örneği kapat</button></div>
+  <section class="banner" aria-labelledby="heading">
+    <div>
+      <p class="kicker">BUGÜN VE SONRAKİ İKİ GÜN</p>
+      <h1 id="heading">Önce tüket</h1>
+      <p id="summary"></p>
+      <button id="priority" hidden></button>
+    </div>
+    <img src="harvest.svg" alt="" width="360" height="200">
+  </section>
+  <section aria-label="Ürünler">
+    <div class="tools">
+      <nav aria-label="Listeler">
+        <button id="active">Dolabım <span></span></button>
+        <button id="history">Geçmiş <span></span></button>
+      </nav>
+      <label class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+        <input id="query" type="search" maxlength="50" placeholder="Ürün ara" aria-label="Ürün ara">
+      </label>
+    </div>
+    <div id="notice" role="status"></div>
+    <div id="list"></div>
+    <div id="empty" hidden><h2></h2><p></p><button id="tryDemo">Örnek dolabı dene</button></div>
+  </section>
+</main>
+<footer><span id="storage">Kayıtlar bu tarayıcıda saklanır.</span><a href="https://eg4dev.vercel.app/">eg4dev</a></footer>
+<dialog aria-labelledby="title">
+  <form id="editor">
+    <div class="titleRow"><h2 id="title">Ürün ekle</h2><button type="button" id="cancel" aria-label="Kapat">×</button></div>
+    <label>Ürün adı<input name="product" required maxlength="50" placeholder="Örn. Yoğurt" autofocus></label>
+    <label>Miktar<input name="quantity" maxlength="24" placeholder="1 adet"></label>
+    <label>Son tüketim tarihi<input type="date" name="expiry" required min="0001-01-01" max="9999-12-31"></label>
+    <div class="shortcuts">
+      <button type="button" data-days="0">Bugün</button>
+      <button type="button" data-days="1">Yarın</button>
+      <button type="button" data-days="3">+3 gün</button>
+      <button type="button" data-days="7">+7 gün</button>
+    </div>
+    <p id="error" role="alert"></p>
+    <button class="primary" type="submit">Kaydet</button>
+  </form>
+</dialog>
+</body>
+</html>
